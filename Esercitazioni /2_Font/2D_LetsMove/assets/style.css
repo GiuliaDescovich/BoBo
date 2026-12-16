@@ -1,0 +1,208 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  --sheet-w: min(42vh, calc(100vw - 80px));
+  --prism-z: calc(var(--sheet-w) * 0.6882);
+  position: relative;
+  width: var(--sheet-w);
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    --sheet-w: min(70vw, calc(60vh * 7 / 10));
+    --prism-z: calc(var(--sheet-w) * 0.6882);
+    width: var(--sheet-w);
+  }
+}
+
+#sheet {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  height: 100%;
+  background: white;
+  color: black;
+  position: relative;
+  overflow: hidden;
+  perspective: 900px;
+  padding-left: 5%;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.riga {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.check {
+  display: inline-block;
+  color: black;
+  font-size: 6rem;
+  font-family: "Unica Var";
+  line-height: 55%;
+  font-variation-settings: "wght" 900;
+}
+
+.v-wide { animation: animWide 2.4s ease-in-out var(--d, 0s) infinite; }
+.v-ital { animation: animItal 1.9s ease-in-out var(--d, 0s) infinite; }
+.v-thin { animation: animWeight 2.7s ease-in-out var(--d, 0s) infinite; }
+.v-mix  { animation: animMix 2.2s ease-in-out var(--d, 0s) infinite; }
+
+/* 1 larghezza */
+.v-wide {
+  animation-name: animWide;
+  animation-duration: 5s;
+}
+
+/* 2 italic */
+.v-ital {
+  animation-name: animItal;
+  animation-duration: 3s;
+}
+
+/* 3 peso */
+.v-thin {
+  animation-name: animWeight;
+  animation-duration: 4s;
+}
+
+/* 4 mix di tutto */
+.v-mix {
+  animation-name: animMix;
+  animation-duration: 2.2s;
+}
+
+
+@keyframes animWide {
+  0%, 10%, 35%, 100% {
+    font-variation-settings: "wght" 900;
+    transform: scaleX(1);
+    margin: 0;
+  }
+  22% {
+    font-variation-settings: "wght" 850;
+    transform: scaleX(1.45);
+    margin: 0 0.7rem;
+  }
+}
+
+@keyframes animItal {
+  0%, 10%, 35%, 100% {
+    font-variation-settings: "wght" 900;
+    transform: skewX(0deg); /* skewX fa inclinare la lettera sull'asseX (simil italic)*/
+  }
+  22% {
+    font-variation-settings: "wght" 750;
+    transform: skewX(-13deg);
+  }
+}
+
+@keyframes animWeight {
+  0%, 10%, 35%, 100% {
+    font-variation-settings: "wght" 900;
+  }
+  22% {
+    font-variation-settings: "wght" 600;
+  }
+}
+
+@keyframes animMix {
+  0%, 10%, 35%, 100% {
+    font-variation-settings: "wght" 900;
+    transform: scaleX(1) skewX(0deg);
+    margin: 0;
+  }
+  22% {
+    font-variation-settings: "wght" 700;
+    transform: scaleX(1.4) skewX(-13deg);
+    margin: 0 0.6rem;
+  }
+}

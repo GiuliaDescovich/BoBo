@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>AI / 2: Two hands</title>
+		<link rel="stylesheet" href="assets/style.css" />
+	</head>
+	<body>
+		<header id="info">
+			<p class="title">Device 1</p>
+			<p class="title">WAR IS OVER</p>
+			<p>Giulia Descovich, David Obexer</p>
+			<p>Dec 16, 2026</p>
+			<p id="weightValue">Weight: -</p>
+			<p id="letterValue">Letter: -</p>
+		</header>
+		<div class="stage">
+			<div class="frame">
+				<span class="crop tl"></span>
+				<span class="crop tr"></span>
+				<span class="crop bl"></span>
+				<span class="crop br"></span>
+				<div id="sheet">
+					
+					<div class="glyph">
+						<span><b class="target-word">BOBO</b>,</span>
+						<span>WAR</span>
+						<span>IS</span>
+						<span>OVER</span>
+					</div>
+			
+					
+					<div id="black-layer">
+						<div class="glyph">
+							<span><b class="target-word">BOBO</b>,</span>
+							<span>PEACE</span>
+							<span>AND</span>
+							<span>LOVE</span>
+						</div>
+					</div>
+				</div>
+			</div>
+					<div id="black-layer">
+						<div class="glyph">
+							<span>BoBo</span>
+							<span>BoBo</span>
+							<span>BoBo</span>
+							<span>BoBo</span>
+						</div>
+					</div>
+				</div>
+		</div>
+		<div id="cam">
+			<video id="webcam" autoplay muted playsinline></video>
+			<canvas id="overlay"></canvas>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.0"></script>
+		<script src="script.js"></script>
+	</body>
+</html>

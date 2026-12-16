@@ -1,0 +1,487 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  
+}
+
+.check-1 {
+  width: 100%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-1 2.75s forwards;
+  animation-delay: 1s;
+  position: absolute;
+  top: calc(-100% / 6);
+  left: 0;
+}
+
+@keyframes scendi-1 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.check-2 {
+  width: 50%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-2 2.4s forwards;
+  animation-delay: 0.75s;
+  position: absolute;
+  top: calc(-100% / 6);
+  left: 0 ;
+}
+
+@keyframes scendi-2 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+.check-3 {
+  width: 50%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-3 2.5s forwards;
+  animation-delay: 0.8s;
+  position: absolute;
+  top: calc(-100% / 6);
+  right: 0 ;
+}
+
+@keyframes scendi-3 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+.check-4 {
+  width: 25%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-4 2s forwards;
+  animation-delay: 0.5s;
+  position: absolute;
+  top: calc(-100% / 6);
+  left: 0 ;
+}
+
+@keyframes scendi-4 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(300%);
+  }
+}
+
+.check-5 {
+  width: 25%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-5 2.1s forwards;
+  animation-delay: 0.5s;
+  position: absolute;
+  top: calc(-100% / 6);
+  left: 25% ;
+}
+
+@keyframes scendi-5 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(300%);
+  }
+}
+
+.check-6 {
+  width: 25%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-6 2.2s forwards;
+  animation-delay: 0.5s;
+  position: absolute;
+  top: calc(-100% / 6);
+  left: 50% ;
+}
+
+@keyframes scendi-6 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(300%);
+  }
+}
+
+.check-7 {
+  width: 25%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-7 2.3s forwards;
+  animation-delay: 0.5s;
+  position: absolute;
+  top: calc(-100% / 6);
+  left: 75% ;
+}
+
+@keyframes scendi-7 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(300%);
+  }
+}
+
+.check-8 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-8 2.25s forwards;
+  animation-delay: 1s;
+  position: absolute;
+  top: calc(300% / 6);
+  left: -25% ;
+  transform-origin: top right;
+}
+
+@keyframes scendi-8 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(500%);
+  }
+}
+
+.check-9 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-9 2.25s forwards;
+  animation-delay: 0.8s;
+  position: absolute;
+  top: calc(300% / 6);
+  left: -25% ;
+  transform-origin: top right;
+}
+
+@keyframes scendi-9 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(400%);
+  }
+}
+
+.check-10 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-10 2.25s forwards;
+  animation-delay: 0.6s;
+  position: absolute;
+  top: calc(300% / 6);
+  left: -25% ;
+  transform-origin: top right;
+}
+
+@keyframes scendi-10 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(300%);
+  }
+}
+
+.check-11 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-11 2.25s forwards;
+  animation-delay: 0.4s;
+  position: absolute;
+  top: calc(300% / 6);
+  left: -25% ;
+  transform-origin: top right;
+}
+
+@keyframes scendi-11 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(200%);
+  }
+}
+
+.check-12 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-12 2.25s forwards;
+  animation-delay: 0.4s;
+  position: absolute;
+  top: calc(300% / 6);
+  right: -25% ;
+  transform-origin: top left;
+}
+
+@keyframes scendi-12 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(-500%);
+  }
+}
+.check-13 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-13 2.25s forwards;
+  animation-delay: 0.6s;
+  position: absolute;
+  top: calc(300% / 6);
+  right: -25% ;
+  transform-origin: top left;
+}
+
+@keyframes scendi-13 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(-400%);
+  }
+}
+
+.check-14 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-14 2.25s forwards;
+  animation-delay: 0.8s;
+  position: absolute;
+  top: calc(300% / 6);
+  right: -25% ;
+  transform-origin: top left;
+}
+
+@keyframes scendi-14 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(-300%);
+  }
+}
+
+.check-15 {
+  width: 12.5%;
+  height: calc(100% / 6);
+  background-color: #ffffff;
+  border-bottom: 5px solid #000000; border-top: 5px solid #000000;
+  border-left: 5px solid #000000; border-right: 5px solid #000000;
+  animation: scendi-15 2.25s forwards;
+  animation-delay: 1s;
+  position: absolute;
+  top: calc(300% / 6);
+  right: -25% ;
+  transform-origin: top left;
+}
+
+@keyframes scendi-15 {
+  from {
+    transform: translatex(0);
+  }
+  to {
+    transform: translatex(-200%);
+  }
+}
+
+.check16 {
+  width: 100%;
+  height: calc(100% / 3);
+  background-color: #ffffff;
+  border-bottom: 2px solid #000000; border-top: 2px solid #000000;
+  border-left: 2px solid #000000; border-right: 2px solid #000000;
+  animation: sali-16 8s forwards;
+  animation-delay: 1.2s;
+  position: absolute;
+  left: calc(300% / 3);
+  bottom: calc(0% /3);
+  
+}
+
+@keyframes sali-16 {
+  0% {
+    transform: translatex(0);
+  }
+  33% {
+    transform: translatex(-100%);
+  }
+  66% {
+    transform: translatex(-200%);
+  }
+  100% {
+    transform: translatex(-100%);
+  }
+
+} 
+
+:root {
+  --check-border: 2px solid #000000;
+  --check-direction: alternate;
+  --check-iterations: 3;
+}
+[class*="check-"] {
+  border: var(--check-border);
+  animation-direction: var(--check-direction);
+  animation-iteration-count: var(--check-iterations);
+}

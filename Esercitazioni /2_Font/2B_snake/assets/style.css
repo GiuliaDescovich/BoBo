@@ -1,0 +1,231 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;;
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background:black;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.circle-grid {
+  width: 82%;             
+  aspect-ratio: 1 / 1;     
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  border-radius: 50%;  
+}
+
+.circle-grid span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1vw;
+  font-variant-numeric: tabular-nums;
+  animation: parkinson 1s  steps(2,end) infinite alternate;
+}
+
+.circle-grid span:nth-child(4n+1) {
+  animation-name: parkinson-b;
+  animation-duration: 1.8s;
+}
+
+.circle-grid span:nth-child(5n+1) {
+  animation-name: parkinson-c;
+  animation-duration: 1s;
+}
+
+.circle-grid span:nth-child(7n+2) {
+  animation-name: parkinson-d;
+  animation-duration: 1.5s;
+}
+
+.circle-grid span:nth-child(11n+3) {
+  animation-name: parkinson-e;
+  animation-duration: 2s;
+}
+
+@keyframes parkinson {
+  0%   { transform: translate(-3px, -2px) scale(0.8); }
+  50%  { transform: translate(2px, -3px)  scale(1.1); }
+  100% { transform: translate(3px, 2px)   scale(1.8); }
+}
+
+@keyframes parkinson-b {
+  0%   { transform: translate(0px, 3px)   scale(1.2); }
+  50%  { transform: translate(-3px, 0px)  scale(1.8); }
+  100% { transform: translate(1px, -3px)  scale(1.9); }
+}
+
+@keyframes parkinson-c {
+  0%   { transform: translate(3px, 0px)   scale(0.5); }
+  50%  { transform: translate(0px, -3px)  scale(1.3); }
+  100% { transform: translate(-2px, 3px)  scale(1.5); }
+}
+
+@keyframes parkinson-d {
+  0%   { transform: translate(2px, 1px)   scale(0.7); }
+  50%  { transform: translate(-2px, 3px)  scale(1.4); }
+  100% { transform: translate(0px, 0px)  scale(1.6); }
+}
+
+@keyframes parkinson-e {
+  0%   { transform: translate(-3px, 2px)   scale(1.3); }
+  50%  { transform: translate(3px, 1px)  scale(1.5); }
+  100% { transform: translate(2px, -2px)  scale(1.8); }
+}
+/*forma cerchio*/
+.circle-grid span[class*="step-"] /*gli sto dicendo di prendere tutte le classi step*/{
+  width: 1.85em;
+  height: 1.85em;
+  margin: auto;
+  border-radius: 50%;
+}
+
+/*dico al cerchio come comportarsi con ogni step, gli do due animazioni. Aggiungo #sheet all'inizio per gerarchia; senza, tutti i numeri seguirebbero solo l'animazione parkinson */
+#sheet .circle-grid span.step-1  { animation: parkinson 1.3s steps(3, end) infinite alternate, serpente 9s linear infinite 0.00s; }
+#sheet .circle-grid span.step-2  { animation: parkinson-b 1.9s steps(3, end) infinite alternate, serpente 9s linear infinite 0.45s; }
+#sheet .circle-grid span.step-3  { animation: parkinson-c 1.1s steps(3, end) infinite alternate, serpente 9s linear infinite 0.90s; }
+#sheet .circle-grid span.step-4  { animation: parkinson-d 2.3s steps(3, end) infinite alternate, serpente 9s linear infinite 1.35s; }
+#sheet .circle-grid span.step-5  { animation: parkinson-e 1.7s steps(3, end) infinite alternate, serpente 9s linear infinite 1.80s; }
+#sheet .circle-grid span.step-6  { animation: parkinson 1.3s steps(3, end) infinite alternate, serpente 9s linear infinite 2.25s; }
+#sheet .circle-grid span.step-7  { animation: parkinson-b 1.9s steps(3, end) infinite alternate, serpente 9s linear infinite 2.70s; }
+#sheet .circle-grid span.step-8  { animation: parkinson-c 1.1s steps(3, end) infinite alternate, serpente 9s linear infinite 3.15s; }
+#sheet .circle-grid span.step-9  { animation: parkinson-d 2.3s steps(3, end) infinite alternate, serpente 9s linear infinite 3.60s; }
+#sheet .circle-grid span.step-10 { animation: parkinson-e 1.7s steps(3, end) infinite alternate, serpente 9s linear infinite 4.05s; }
+#sheet .circle-grid span.step-11 { animation: parkinson 1.3s steps(3, end) infinite alternate, serpente 9s linear infinite 4.50s; }
+#sheet .circle-grid span.step-12 { animation: parkinson-b 1.9s steps(3, end) infinite alternate, serpente 9s linear infinite 4.95s; }
+#sheet .circle-grid span.step-13 { animation: parkinson-c 1.1s steps(3, end) infinite alternate, serpente 9s linear infinite 5.40s; }
+#sheet .circle-grid span.step-14 { animation: parkinson-d 2.3s steps(3, end) infinite alternate, serpente 9s linear infinite 5.85s; }
+#sheet .circle-grid span.step-15 { animation: parkinson-e 1.7s steps(3, end) infinite alternate, serpente 9s linear infinite 6.30s; }
+#sheet .circle-grid span.step-16 { animation: parkinson 1.3s steps(3, end) infinite alternate, serpente 9s linear infinite 6.75s; }
+#sheet .circle-grid span.step-17 { animation: parkinson-b 1.9s steps(3, end) infinite alternate, serpente 9s linear infinite 7.20s; }
+#sheet .circle-grid span.step-18 { animation: parkinson-c 1.1s steps(3, end) infinite alternate, serpente 9s linear infinite 7.65s; }
+#sheet .circle-grid span.step-19 { animation: parkinson-d 2.3s steps(3, end) infinite alternate, serpente 9s linear infinite 8.10s; }
+
+
+
+@keyframes serpente {
+  0% {
+    background: rgba(255, 255, 255, 0);
+    color: white;
+  }
+  1%, 6% {
+    background: rgba(255, 255, 255, 1);
+    color: black;
+    transform: translate(0, 0) scale(1);
+  }
+  13% {
+    background: rgba(255, 255, 255, 0.45);
+    color: white;
+  }
+  22%, 100% {
+    background: rgba(255, 255, 255, 0);
+    color: white;
+  }
+}

@@ -1,0 +1,364 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+/* ABSOLUTE LINES */
+/* .line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background-color: #000000;
+  left: 0;
+  transition: top 1s cubic-bezier(0.8, 0, 0.2, 1), background-color 2s ease-out;
+}
+.line-vertical {
+  position: absolute;
+  height: 100%;
+  width: 1px;
+  background-color: #000000;
+  top: 0;
+} */
+
+/* #sheet:hover .line,
+#sheet:hover .line-vertical {
+  background-color: #ff0000;
+} */
+
+@keyframes changeTop {
+  0% {
+    top: 20px;
+  }
+
+  50% {
+    top: 50%;
+  }
+
+  100% {
+    top: 20px;
+  }
+}
+
+.top {
+  top: 20px;
+  height: 20px;
+  /* animation: changeTop 2s ease-in-out infinite; */
+}
+
+/* .top:hover {
+  background-color: #ff0000;
+} */
+.center {
+  top: 50%;
+}
+
+.bottom {
+  top: calc(100% - 20px);
+}
+
+.left {
+  left: 20px;
+}
+
+.middle {
+  left: 50%;
+}
+
+.right {
+  /* left: calc(100% - 20px); */
+  right: 20px;
+}
+
+/* FLEX */
+.flex {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+
+  /* animation: myTransform 2s ease-in-out infinite; */
+  /* transform-origin: top left; */
+}
+
+@keyframes myTransform {
+  0% {
+    /* transform: scale(100%); */
+    /* transform: rotate(0deg); */
+    /* transform: skewX(0); */
+    /* transform: scaleX(100%); */
+    transform: scale(100%) rotate(0deg);
+  }
+
+  50% {
+    /* transform: scale(150%); */
+    /* transform: rotate(45deg); */
+    /* transform: skewX(25deg); */
+    /* transform: scaleX(150%); */
+    transform: scale(120%) rotate(25deg);
+  }
+
+  100% {
+    /* transform: scale(100%); */
+    /* transform: rotate(0deg); */
+    /* transform: skewX(0); */
+    /* transform: scaleX(100%); */
+    transform: scale(100%) rotate(0deg);
+  }
+}
+
+.flex-horiz {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+/* .moving {
+  animation: move 2s ease-in-out infinite;
+} */
+
+
+/* GRID */
+.grid   {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  grid-auto-flow: column;
+  width: 100%;
+  height: 100%;
+}
+
+.grid > div {
+  background-color: black;
+  border: 0.5px solid white;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes ruota-h {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  50%  { transform: translate(-50%, -50%) rotate(90deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes ruota-v {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  50%  { transform: translate(-50%, -50%) rotate(90deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+
+/* .grid:hover {
+  grid-template-columns: 40% 20% 40%;
+  grid-template-rows: 2fr 1fr 2fr 1fr;
+} */
+
+.line-h {
+  position: absolute;
+  left: 60%;
+  width: 1000px;        
+  height: 1px;         
+  background-color: white;
+  top: 50%;             
+  transform: translateY(-50%); 
+  animation: ruota-h 2s steps(1) infinite;
+}
+.line-v {
+  position: absolute;
+  top: 60%;
+  height: 1000px;        
+  width: 1px;          
+  background-color: white;
+  left: 50%;           
+  transform: translateX(-50%); 
+  animation: ruota-v 2s steps(1) infinite;
+}
+
+.check-1 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-2 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-3 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-4 {
+  background-color: #ffffff;
+  grid-row: span 3;
+}
+
+
+.check-5 {
+  background-color: #ffffff;
+  grid-row: span 2;
+}
+.check-6 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-7 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-8 {
+  background-color: #ffffff;
+  grid-row: span 2;
+}
+
+
+.check-9 {
+  background-color: #ffffff;
+  grid-row: span 2;
+}
+.check-10 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-11 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-12 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-13 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+
+
+.check-14 {
+  background-color: #ffffff;
+  grid-row: span 2;
+}
+.check-15 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-16 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-17 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+.check-18 {
+  background-color: #ffffff;
+  grid-row: span 1;
+}
+
+.check-3 .line-h, .check-3 .line-v { animation-delay: 0.2s; }
+.check-7 .line-h, .check-7 .line-v { animation-delay: 0.4s; }
+.check-8 .line-h, .check-8 .line-v { animation-delay: 0.6s; }
+.check-9 .line-h, .check-9 .line-v { animation-delay: 0.8s; }
+.check-16 .line-h, .check-16 .line-v { animation-delay: 0.10s; }
